@@ -63,6 +63,19 @@
   footer{background:#071A33;color:#8FA3B8;padding:24px 0;font-size:14px}
   @media (max-width:700px){ .how{grid-template-columns:1fr} nav a.l.hide-sm{display:none} td,th{padding:10px 12px} }
   @media (max-width:480px){ nav .brand{font-size:18px;white-space:normal;line-height:1.1} nav .wrap{gap:12px} }
+  .lfp{margin-top:40px}
+  .lfp h2{font-size:34px;color:var(--navy);margin:0}
+  .lfp .sub{color:var(--muted);margin:4px 0 14px;max-width:760px}
+  .lfp .rules{background:var(--teal-soft);border-left:4px solid var(--teal);border-radius:10px;padding:12px 16px 12px 34px;font-size:14px;color:#0E5F59;margin:0 0 16px}
+  .lfp .rules li{margin:3px 0}
+  .lfp form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .lfp input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+  .lfp input#lfp-name{flex:2 1 200px} .lfp input#lfp-rank{flex:1 1 140px}
+  .lfp button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;background:var(--gold);color:var(--navy);cursor:pointer}
+  .lfp button:disabled{opacity:.55;cursor:default}
+  .lfp .msg{font-size:14px;margin:0 0 12px;color:var(--muted)} .lfp .msg.err{color:#B42318}
+  .lfp .rm{background:none;border:1px solid var(--line);color:var(--muted);font-size:13px;padding:4px 10px;border-radius:8px;cursor:pointer}
+  .lfp .you{font-size:11px;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:2px 8px;margin-left:6px}
 </style>
 </head>
 <body>
@@ -104,10 +117,33 @@
     <p class="note" id="note">Listed in order of sign-up. If more than 8 teams enter, the top 8 by combined total time get in and the rest are on the waitlist. New sign-ups can take up to 5 minutes to appear.</p>
 
     <div class="how">
-      <div><b>1. Find a partner</b><span>You need a partner to enter. Look for one in the <a href="chat.html">live chat</a>.</span></div>
+      <div><b>1. Find a partner</b><span>You need a partner to enter. Look for one in the <a href="chat.html">live chat</a>, or add your name to the <a href="#partner">partner list</a> below.</span></div>
       <div><b>2. Register your team</b><span>One of you fills in the sign-up form by Monday 30 November, 11:59 PM QLD.</span></div>
       <div><b>3. Play the bracket</b><span>Draw out Tuesday 1 December, matches start Wednesday 2 December. 8 teams, single elimination. Winners get A$20 each.</span></div>
     </div>
+
+    <section class="lfp" id="partner">
+      <h2>🤝 Looking for a partner?</h2>
+      <p class="sub">No partner? Put your name down here. Other players can see the list and team up with you, or the organiser will pair you up after sign-ups close.</p>
+      <ul class="rules">
+        <li><b>How pairing works:</b> if you don't find a partner yourself, you'll be paired with the player closest to you in the Oceania rankings.</li>
+        <li><b>Teams that sign up together come first.</b> Doubles has 8 team spots. If 8 teams have already entered, players on this list won't get a spot.</li>
+        <li>Found a partner yourself? Register your team with the sign-up form and remove your name from this list.</li>
+        <li>The list closes with sign-ups on Monday 30 November, 11:59 PM QLD.</li>
+      </ul>
+      <form id="lfp-form" autocomplete="off">
+        <input id="lfp-name" maxlength="20" placeholder="Your LOLBeans name" required>
+        <input id="lfp-rank" type="number" min="1" max="99999" placeholder="Oceania rank (optional)">
+        <button id="lfp-btn" type="submit" disabled>Add me</button>
+      </form>
+      <p class="msg" id="lfp-msg">Connecting…</p>
+      <div class="card">
+        <table>
+          <thead><tr><th>#</th><th>Player</th><th>Oceania rank</th><th class="r"></th></tr></thead>
+          <tbody id="lfp-list"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -180,6 +216,64 @@
         list.innerHTML = `<tr><td colspan="3" class="empty"><b>Couldn't load the list</b>Try refreshing in a minute.</td></tr>`;
       });
   }
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getDatabase, ref, onValue, set, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const app = initializeApp({
+    apiKey: "AIzaSyCZPWvvh_X4QzX1W5FSyRoBjQ4xTPSDoo8",
+    authDomain: "oceania-championship-chat.firebaseapp.com",
+    databaseURL: "https://oceania-championship-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "oceania-championship-chat"
+  });
+  const auth = getAuth(app), db = getDatabase(app);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const CLOSE = new Date("2026-11-30T23:59:59+10:00");
+  const $ = id => document.getElementById(id);
+  const form = $("lfp-form"), btn = $("lfp-btn"), msg = $("lfp-msg"), list = $("lfp-list");
+  const say = (t, err) => { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); };
+  let me = null, mine = null;
+
+  if (Date.now() > CLOSE) { form.style.display = "none"; say("The partner list is closed. Pairings will be announced with the Doubles draw."); }
+
+  onAuthStateChanged(auth, user => {
+    if (!user) { signInAnonymously(auth).catch(() => say("Couldn't connect. Try refreshing the page.", true)); return; }
+    me = user.uid;
+    onValue(ref(db, "partners"), snap => {
+      const rows = [];
+      snap.forEach(c => { rows.push({ id: c.key, ...c.val() }); });
+      rows.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      mine = rows.find(r => r.id === me) || null;
+      list.innerHTML = rows.length ? rows.map((r, i) =>
+        `<tr><td class="n">${i + 1}</td><td class="name">${esc(r.name)}${r.id === me ? '<span class="you">YOU</span>' : ""}</td>` +
+        `<td>${r.rank ? "#" + esc(r.rank) : '<span style="color:var(--muted)">Unranked</span>'}</td>` +
+        `<td class="r">${r.id === me && Date.now() < CLOSE ? '<button class="rm" id="lfp-rm">Remove me</button>' : ""}</td></tr>`).join("")
+        : `<tr><td colspan="4" class="empty"><b>No one yet</b>Need a partner? Add your name above.</td></tr>`;
+      if ($("lfp-rm")) $("lfp-rm").onclick = () => remove(ref(db, "partners/" + me)).then(() => say("You've been removed from the list."));
+      if (Date.now() < CLOSE) {
+        btn.disabled = false;
+        btn.textContent = mine ? "Update" : "Add me";
+        if (msg.textContent === "Connecting…") say(mine ? "You're on the list. You can update your details or remove yourself." : "");
+      }
+    }, () => say("Couldn't load the list. Try refreshing the page.", true));
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("lfp-name").value.trim();
+    const rank = parseInt($("lfp-rank").value, 10);
+    if (!name) return;
+    const data = { name, ts: serverTimestamp() };
+    if (rank >= 1) data.rank = rank;
+    btn.disabled = true;
+    set(ref(db, "partners/" + me), data)
+      .then(() => { say("You're on the list! Keep an eye on the chat or Discord for your partner."); form.reset(); })
+      .catch(() => say("That didn't work. Check your name (max 20 characters, no bad words) and try again.", true))
+      .finally(() => { btn.disabled = false; });
+  });
 </script>
 </body>
 </html>
