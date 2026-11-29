@@ -125,36 +125,58 @@
   .sec h2{font-size:34px;color:var(--navy);margin:0}
   .sec .sub{color:var(--muted);margin:4px 0 16px}
   @media (max-width:700px){ .qbox{grid-template-columns:1fr} }
-  .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .grp{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(11,37,69,.06)}
-  .grp .gh{background:var(--navy);color:#fff;font-family:"Bebas Neue";font-size:24px;letter-spacing:.04em;padding:6px 14px}
-  .grp table{width:100%;border-collapse:collapse;font-size:14px}
-  .grp th{background:#F0F4F8;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:7px 8px;text-align:center}
-  .grp th:nth-child(2){text-align:left}
-  .grp td{padding:9px 8px;border-top:1px solid var(--line);text-align:center}
-  .grp tbody tr td{background:#fff}
-  .grp td.pl{text-align:left;font-weight:600;color:var(--navy)}
-  .grp td.pl small{color:var(--gold-deep);font-family:"Bebas Neue";font-size:15px;font-weight:400;margin-right:6px}
-  .grp td.pos{font-family:"Bebas Neue";font-size:18px;color:var(--muted);width:26px}
-  .grp tr.adv td{background:var(--teal-soft)!important} .grp tr.adv td.pos{color:var(--teal)}
-  .grp tr.out td{opacity:.55}
-  .gm{border-top:2px solid var(--line);padding:6px 0}
-  .gm .rd{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 14px 2px}
-  .gm .mr{display:flex;align-items:center;gap:8px;padding:5px 14px;font-size:14px}
-  .gm .mr .v{flex:1;min-width:0}
-  .gm .mr .v b{font-weight:600;color:var(--navy)} .gm .mr .v b.lw{color:var(--muted);font-weight:500}
-  .gm .mr .s{font-size:13px;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .gm .mr .s.tbp{color:var(--muted);font-style:italic}
-  .koh{font-size:26px;color:var(--navy);margin:30px 0 0}
-  .ko{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:center}
-  .kcol{display:grid;gap:14px}
-  .kcol .kt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .kcol .match .slot{padding:10px 14px}
-  .kcol.fin .match{border:2px solid var(--gold)}
-  .sched{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
-  .sched div{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:10px 12px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:4px 0 18px}
+  .tab{font:inherit;font-weight:600;font-size:14px;padding:10px 16px;border:0;background:#E4EAF1;color:var(--navy);border-radius:10px 10px 0 0;cursor:pointer}
+  .tab.on{background:var(--navy);color:#fff}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px}
+  .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .ph h3{margin:0;font-size:20px;color:var(--navy);font-family:Inter,sans-serif;font-weight:700;letter-spacing:0}
+  .pill{font-size:12px;font-weight:600;background:var(--teal-soft);color:#0E6F68;border-radius:999px;padding:3px 10px;margin-left:6px}
+  .due{font-size:13px;color:var(--muted)} .due b{color:var(--navy)}
+  .st-t{width:100%;border-collapse:collapse}
+  .st-t th{background:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 8px;text-align:center}
+  .st-t th.l,.st-t td.l{text-align:left}
+  .st-t td{padding:11px 8px;text-align:center;border-top:1px solid var(--line);font-size:15px;background:#fff!important}
+  .st-t td.pos{font-family:"Bebas Neue";font-size:22px;color:var(--navy);width:34px}
+  .st-t td.l{font-weight:600;color:var(--navy)}
+  .st-t td.l small{color:var(--gold-deep);font-weight:600;margin-left:5px;font-size:12px}
+  .st-t td.pts{font-weight:700}
+  .st-t tr.adv td{background:var(--teal-soft)!important} .st-t tr.adv td.pos{color:var(--teal)}
+  .st-t .hide-sm{}
+  .hist{display:flex;gap:4px;justify-content:center}
+  .dot{width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+  .dot.w{background:#2FA84F} .dot.l{background:#C0392B} .dot.n{background:#E4EAF1;color:#9AA5B1}
+  .key{font-size:12px;color:var(--muted);padding:10px 18px;border-top:1px solid var(--line)}
+  .key b{color:var(--teal)}
+  .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px}
+  .mlabel{grid-column:1/-1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:6px 0 -4px;display:flex;align-items:center;gap:10px}
+  .mlabel::after{content:"";flex:1;height:1px;background:var(--line)}
+  .mlabel:first-child{margin-top:0}
+  .mc2{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(11,37,69,.05);transition:box-shadow .15s}
+  .mc2:hover{box-shadow:0 6px 18px rgba(11,37,69,.10)}
+  .mc2 .h{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#F4F7FA;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+  .chip{font-size:11px;border-radius:999px;padding:2px 9px;letter-spacing:.06em}
+  .chip.fin{background:var(--navy);color:var(--gold)} .chip.up{background:#E4EAF1;color:var(--muted)}
+  .mc2 .r{display:flex;align-items:center;gap:8px;padding:10px 12px;border-left:4px solid transparent;min-height:30px}
+  .mc2 .r+.r{border-top:1px solid var(--line)}
+  .mc2 .r.w{border-left-color:var(--gold);background:linear-gradient(90deg,var(--gold-soft),#fff 85%)}
+  .mc2 .r.l .nm{color:#7B8794}
+  .mc2 .sd{min-width:30px;font-size:12px;font-weight:700;color:var(--gold-deep)}
+  .mc2 .nm{flex:1;min-width:0;font-size:15px;color:#3E4C59;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mc2 .r.w .nm{font-weight:700;color:var(--navy)}
+  .mc2 .nm.tbd{font-style:italic;color:var(--muted);white-space:normal}
+  .mc2 .ck{width:16px;color:#2FA84F;font-weight:800;text-align:center}
+  .bx{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;background:#F0F3F7;font-size:14px;font-weight:600;color:#7B8794;font-variant-numeric:tabular-nums}
+  .bx.b{background:var(--navy);color:#fff;font-weight:700}
+  .ret2{font-size:11px;font-weight:600;color:#B7791F;background:#FCEFD6;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:1px}
+  .kogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;align-items:center}
+  .kcol2{display:grid;gap:14px}
+  .kcol2 .kt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kcol2.fin .mc2{border:2px solid var(--gold)}
+  .sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 18px 18px}
+  .sched div{background:#F9FAFB;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:10px 12px}
   .sched b{display:block;color:var(--navy);font-size:14px} .sched span{font-size:13px;color:var(--muted)}
-  @media (max-width:900px){ .groups{grid-template-columns:1fr} .ko{grid-template-columns:1fr} .sched{grid-template-columns:1fr 1fr} }
+  @media (max-width:760px){ .mgrid,.kogrid{grid-template-columns:1fr} .sched{grid-template-columns:1fr 1fr} .st-t .hide-sm{display:none} .st-t td,.st-t th{padding:10px 5px} }
 </style>
 </head>
 <body>
@@ -179,20 +201,9 @@
   <div class="wrap">
     <section class="draw" id="main-event">
       <h2>👑 Main Event Draw</h2>
-      <p class="sub"><b>12 players, 3 groups of 4.</b> Everyone plays the other 3 players in their group. The top 2 in each group go through to the knockout. The top 3 seeds were placed in separate groups and everyone else was drawn at random from pots.</p>
-      <div class="groups" id="groups"></div>
-      <p class="drawnote"><b>Ranking in each group:</b> 1. matches won · 2. head-to-head · 3. sets won minus sets lost · 4. games won minus games lost. Best of 3 sets, first to 6, win by 2.</p>
-
-      <h3 class="koh">🏆 Knockout</h3>
-      <p class="sub">The 2 group winners with the most match wins go straight to the semifinals. The other 4 players play the quarterfinals.</p>
-      <div class="ko" id="ko"></div>
-      <div class="sched">
-        <div><b>1–21 Dec</b><span>Group stage (one round a week)</span></div>
-        <div><b>22 Dec – 3 Jan</b><span>Christmas break and catch-up</span></div>
-        <div><b>4–10 Jan</b><span>Quarterfinals</span></div>
-        <div><b>11–17 Jan</b><span>Semifinals</span></div>
-        <div><b>18–25 Jan</b><span>Final</span></div>
-      </div>
+      <p class="sub">12 players · 3 groups of 4 · the top 2 in each group go through to the knockout. The top 3 seeds were placed in separate groups and everyone else was drawn at random from pots.</p>
+      <div class="tabs" id="me-tabs" role="tablist"></div>
+      <div id="me-panel"></div>
     </section>
 
     <section class="draw" id="qualifying">
@@ -289,10 +300,10 @@
   };
   // Knockout: fill in names once the groups finish (W1 = group winner with most wins, etc.)
   const KO = {
-    qf1: { label: "Quarterfinal 1", a: null, b: null, ta: "3rd-best group winner", tb: "3rd-best runner-up", sets: [] },
-    qf2: { label: "Quarterfinal 2", a: null, b: null, ta: "Best runner-up", tb: "2nd-best runner-up", sets: [] },
-    sf1: { label: "Semifinal 1", a: null, b: null, ta: "Best group winner (bye)", tb: "Winner of QF2", sets: [] },
-    sf2: { label: "Semifinal 2", a: null, b: null, ta: "2nd-best group winner (bye)", tb: "Winner of QF1", sets: [] },
+    qf1: { label: "Quarterfinal 1", a: null, b: null, ta: "Group winner #3", tb: "Runner-up #3", sets: [] },
+    qf2: { label: "Quarterfinal 2", a: null, b: null, ta: "Runner-up #1", tb: "Runner-up #2", sets: [] },
+    sf1: { label: "Semifinal 1", a: null, b: null, ta: "Group winner #1 (bye)", tb: "Winner of QF2", sets: [] },
+    sf2: { label: "Semifinal 2", a: null, b: null, ta: "Group winner #2 (bye)", tb: "Winner of QF1", sets: [] },
     fin: { label: "Final", a: null, b: null, ta: "Winner of SF1", tb: "Winner of SF2", sets: [] }
   };
   // ==================================================================
@@ -300,45 +311,73 @@
   (function () {
     const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const winOf = m => m.winner || (() => { let a = 0, b = 0; (m.sets || []).forEach(([x, y]) => x > y ? a++ : b++); return a >= 2 ? "a" : b >= 2 ? "b" : null; })();
-    const seedTag = n => SEED[n] ? `<small>[${SEED[n]}]</small>` : "";
+    const sd = n => SEED[n] ? `[${SEED[n]}]` : "";
 
-    let html = "";
-    for (const [g, G] of Object.entries(GROUPS)) {
-      const st = {}; G.players.forEach(p => st[p] = { p, w: 0, l: 0, sw: 0, sl: 0, gw: 0, gl: 0, pl: 0 });
+    function standings(G) {
+      const st = {}; G.players.forEach(p => st[p] = { p, w: 0, l: 0, sw: 0, sl: 0, gw: 0, gl: 0, pl: 0, h: [] });
       G.matches.forEach(m => {
         const w = winOf(m); if (!w) return;
         const A = st[m.a], B = st[m.b];
         A.pl++; B.pl++;
         (w === "a" ? A : B).w++; (w === "a" ? B : A).l++;
+        A.h.push(w === "a" ? "w" : "l"); B.h.push(w === "b" ? "w" : "l");
         (m.sets || []).forEach(([x, y]) => { A.gw += x; A.gl += y; B.gw += y; B.gl += x; x > y ? (A.sw++, B.sl++) : (B.sw++, A.sl++); });
       });
       const h2h = (p, q) => { const m = G.matches.find(m => (m.a === p && m.b === q) || (m.a === q && m.b === p)); const w = m && winOf(m); return !w ? 0 : (m[w] === p ? -1 : 1); };
-      const rows = Object.values(st).sort((x, y) => {
+      return Object.values(st).sort((x, y) => {
         if (y.w !== x.w) return y.w - x.w;
         const tied = Object.values(st).filter(z => z.w === x.w);
         if (tied.length === 2) { const h = h2h(x.p, y.p); if (h) return h; }
         return (y.sw - y.sl) - (x.sw - x.sl) || (y.gw - y.gl) - (x.gw - x.gl) || SEED[x.p] - SEED[y.p];
       });
-      const done = G.matches.every(m => winOf(m));
-      html += `<div class="grp"><div class="gh">Group ${g}</div><table><thead><tr><th></th><th>Player</th><th>W–L</th><th>Sets</th></tr></thead><tbody>` +
-        rows.map((r, i) => `<tr class="${i < 2 ? "adv" : done ? "out" : ""}"><td class="pos">${i + 1}</td><td class="pl">${seedTag(r.p)}${esc(r.p)}</td><td>${r.w}–${r.l}</td><td>${r.sw}–${r.sl}</td></tr>`).join("") +
-        `</tbody></table><div class="gm">` +
-        [1, 2, 3].map(r => `<div class="rd">${ROUNDS[r - 1]}</div>` + G.matches.filter(m => m.r === r).map(m => {
-          const w = winOf(m);
-          const score = w ? (m.sets || []).map(([x, y]) => `${x}–${y}`).join(", ") + (m.retired ? " ret." : "") : "";
-          return `<div class="mr"><span class="v"><b class="${w === "b" ? "lw" : ""}">${esc(m.a)}</b> vs <b class="${w === "a" ? "lw" : ""}">${esc(m.b)}</b></span><span class="s ${w ? "" : "tbp"}">${w ? score : "To be played"}</span></div>`;
-        }).join("")).join("") + `</div></div>`;
     }
-    document.getElementById("groups").innerHTML = html;
 
-    const slot = (n, t, sets, side, w) => n
-      ? `<div class="slot ${w ? (w === side ? "win" : "lose") : ""}"><span class="seed">${SEED[n] ? "[" + SEED[n] + "]" : ""}</span><span class="pn">${esc(n)}</span>${(sets || []).map(s => `<span class="sc">${side === "a" ? s[0] : s[1]}</span>`).join("")}</div>`
-      : `<div class="slot tbd"><span class="seed"></span><span class="pn">${t}</span></div>`;
-    const card = m => { const w = (m.a && m.b) ? winOf(m) : null; return `<div class="match"><div class="mh"><span>${m.label}</span><span>${w ? "Result" : "To be played"}</span></div>${slot(m.a, m.ta, m.sets, "a", w)}${slot(m.b, m.tb, m.sets, "b", w)}</div>`; };
-    document.getElementById("ko").innerHTML =
-      `<div class="kcol"><div class="kt">Quarterfinals · 4–10 Jan</div>${card(KO.qf1)}${card(KO.qf2)}</div>` +
-      `<div class="kcol"><div class="kt">Semifinals · 11–17 Jan</div>${card(KO.sf2)}${card(KO.sf1)}</div>` +
-      `<div class="kcol fin"><div class="kt">Final · 18–25 Jan</div>${card(KO.fin)}</div>`;
+    function card(title, m, ta, tb) {
+      const a = m.a, b = m.b, w = (a && b) ? winOf(m) : null, sets = m.sets || [];
+      const row = (n, t, side) => {
+        const cls = w ? (w === side ? "w" : "l") : "";
+        const boxes = w ? sets.map(([x, y]) => { const me = side === "a" ? x : y, op = side === "a" ? y : x; return `<span class="bx ${me > op ? "b" : ""}">${me}</span>`; }).join("") : "";
+        const ret = m.retired && w && w !== side ? '<span class="ret2">Retired</span>' : "";
+        return `<div class="r ${cls}"><span class="sd">${n ? sd(n) : ""}</span><span class="nm ${n ? "" : "tbd"}">${n ? esc(n) : t}${ret}</span><span class="ck">${w === side ? "✓" : ""}</span>${boxes}</div>`;
+      };
+      return `<div class="mc2"><div class="h"><span>${title}</span><span class="chip ${w ? "fin" : "up"}">${w ? "Final" : "Upcoming"}</span></div>${row(a, ta, "a")}${row(b, tb, "b")}</div>`;
+    }
+
+    function groupView(g) {
+      const G = GROUPS[g], rows = standings(G);
+      const hist = r => { const d = r.h.map(x => `<span class="dot ${x}">${x.toUpperCase()}</span>`); while (d.length < 3) d.push('<span class="dot n">–</span>'); return d.join(""); };
+      let h = `<div class="panel"><div class="ph"><h3>Group ${g}</h3><div><span class="pill">Round robin</span><span class="pill">4 players</span></div></div>
+        <table class="st-t"><thead><tr><th></th><th class="l">Player</th><th class="hide-sm">PL</th><th>W</th><th>L</th><th class="hide-sm">Sets</th><th>Pts</th><th>History</th></tr></thead><tbody>` +
+        rows.map((r, i) => `<tr class="${i < 2 ? "adv" : ""}"><td class="pos">${i + 1}</td><td class="l">${esc(r.p)}<small>${sd(r.p)}</small></td><td class="hide-sm">${r.pl}</td><td>${r.w}</td><td>${r.l}</td><td class="hide-sm">${r.sw}–${r.sl}</td><td class="pts">${r.w}</td><td><div class="hist">${hist(r)}</div></td></tr>`).join("") +
+        `</tbody></table><div class="key"><b>■</b> Top 2 go through to the knockout · 1 point per match won · ties: head-to-head, then sets, then games</div></div>`;
+      h += `<div class="panel"><div class="ph"><h3>Matches</h3><span class="due">⏰ All group matches by <b>Sun 21 December</b></span></div><div class="mgrid">` +
+        [1, 2, 3].map(r => `<div class="mlabel">Round ${r}</div>` + G.matches.filter(m => m.r === r).map(m => card("Match " + (G.matches.indexOf(m) + 1), m)).join("")).join("") +
+        `</div><div class="key">Best of 3 sets, first to 6, win by 2 · the dark box is the set winner</div></div>`;
+      return h;
+    }
+
+    function koView() {
+      const c = k => card(KO[k].label, KO[k], KO[k].ta, KO[k].tb);
+      return `<div class="panel"><div class="ph"><h3>🏆 Knockout</h3><span class="due">Group winners and runners-up are ranked #1–#3 by match wins. Group winners #1 and #2 get a bye.</span></div>
+        <div class="kogrid">
+          <div class="kcol2"><div class="kt">Quarterfinals</div>${c("qf1")}${c("qf2")}</div>
+          <div class="kcol2"><div class="kt">Semifinals</div>${c("sf2")}${c("sf1")}</div>
+          <div class="kcol2 fin"><div class="kt">Final</div>${c("fin")}</div>
+        </div>
+        <div class="sched"><div><b>By 21 Dec</b><span>Group stage</span></div><div><b>4–10 Jan</b><span>Quarterfinals</span></div><div><b>11–17 Jan</b><span>Semifinals</span></div><div><b>18–25 Jan</b><span>Final</span></div></div></div>`;
+    }
+
+    const TABS = [["A", "Group A"], ["B", "Group B"], ["C", "Group C"], ["KO", "🏆 Knockout"]];
+    const tabs = document.getElementById("me-tabs"), panel = document.getElementById("me-panel");
+    function show(k) {
+      [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));
+      panel.innerHTML = k === "KO" ? koView() : groupView(k);
+      try { history.replaceState(null, "", "#" + (k === "KO" ? "knockout" : "group-" + k.toLowerCase())); } catch (e) {}
+    }
+    tabs.innerHTML = TABS.map(([k, t]) => `<button class="tab" data-k="${k}" role="tab">${t}</button>`).join("");
+    tabs.onclick = e => { const b = e.target.closest(".tab"); if (b) show(b.dataset.k); };
+    const hsh = location.hash.toLowerCase();
+    show(hsh === "#knockout" ? "KO" : /#group-[abc]/.test(hsh) ? hsh.slice(-1).toUpperCase() : "A");
   })();
 </script>
 </body>
