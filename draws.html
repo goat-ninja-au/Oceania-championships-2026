@@ -95,7 +95,9 @@
   .slot .seed{font-family:"Bebas Neue";font-size:20px;color:var(--gold-deep);width:30px}
   .slot .pn{font-weight:600;color:var(--navy);flex:1}
   .slot .rk{font-size:13px;color:var(--muted)}
-  .slot .sc{font-family:"Bebas Neue";font-size:22px;color:var(--navy);min-width:28px;text-align:right}
+  .slot .sc{font-family:"Bebas Neue";font-size:22px;color:var(--navy);min-width:22px;text-align:center}
+  .slot.win .sc{color:#7A5A0F}
+  .mnote{font-size:13px;color:var(--muted);padding:7px 14px;border-top:1px solid var(--line);background:#FAFBFC}
   .slot.win{background:var(--gold-soft)} .slot.win .pn{color:#7A5A0F}
   .slot.lose{opacity:.5}
   .slot.tbd .pn{color:var(--muted);font-weight:500;font-style:italic}
@@ -167,7 +169,7 @@
     <section class="sec">
       <h2>👑 Main Event Draw</h2>
       <p class="sub">12 players, 3 groups of 4. Starts 1 December.</p>
-      <div class="soon"><b>Coming soon.</b> The group draw will be posted here once the 2 qualifiers are decided.</div>
+      <div class="soon"><b>Coming soon.</b> Qualifiers: <b>Sharki</b> and <b>Olivetree</b>. The group draw will be posted here soon.</div>
     </section>
 
     <section class="sec">
@@ -186,20 +188,21 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   // ---- Qualifying draw: edit results here ----
-  // When a match is played, fill in scoreA / scoreB (e.g. "2" and "1") and set winner to "a" or "b".
+  // When a match is played, fill in the games won in each set, e.g. scoreA: [6, 6], scoreB: [0, 1],
+  // set winner to "a" or "b", and add a note if needed (e.g. "Milky retired").
   const DRAW = {
-    sf1:   { label: "Semifinal 1", a: { seed: 1, name: "Sharki" },    b: { seed: "", name: "Milky" },       scoreA: "", scoreB: "", winner: null },
-    sf2:   { label: "Semifinal 2", a: { seed: 2, name: "Olivetree" }, b: { seed: "", name: "DragonFlame" }, scoreA: "", scoreB: "", winner: null },
+    sf1:   { label: "Semifinal 1", a: { seed: 1, name: "Sharki" },    b: { seed: "", name: "Milky" },       scoreA: [5], scoreB: [0], winner: "a", note: "Milky retired" },
+    sf2:   { label: "Semifinal 2", a: { seed: 2, name: "Olivetree" }, b: { seed: "", name: "DragonFlame" }, scoreA: [6, 6], scoreB: [0, 1], winner: "a" },
   };
 
   function slotHTML(p, score, state, qualified, champ) {
     if (!p) return `<div class="slot tbd"><span class="seed"></span><span class="pn">${state}</span></div>`;
     const tag = champ ? '<span class="qbadge gold">🏆 QUALIFYING CHAMPION</span>' : qualified ? '<span class="qbadge">✓ QUALIFIED</span>' : "";
-    return `<div class="slot ${state}"><span class="seed">${p.seed ? "[" + p.seed + "]" : ""}</span><span class="pn">${esc(p.name)}${tag}</span><span class="sc">${esc(score)}</span></div>`;
+    return `<div class="slot ${state}"><span class="seed">${p.seed ? "[" + p.seed + "]" : ""}</span><span class="pn">${esc(p.name)}${tag}</span>${[].concat(score).filter(x => x !== "").map(x => `<span class="sc">${esc(x)}</span>`).join("")}</div>`;
   }
   function matchHTML(m, a, b, opts) {
     const st = side => m.winner ? (m.winner === side ? "win" : "lose") : "";
-    const status = m.winner ? "Result" : "To be played";
+    const status = m.winner ? (m.note ? "Result · " + esc(m.note) : "Result") : "To be played";
     return `<div class="mh"><span>${m.label}</span><span>${status}</span></div>` +
       `<div class="stake">${opts.stake}</div>` +
       slotHTML(a, m.scoreA, a ? st("a") : opts.tbdA, opts.semi && m.winner === "a", opts.final && m.winner === "a") +
