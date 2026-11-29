@@ -125,6 +125,11 @@
   .sec h2{font-size:34px;color:var(--navy);margin:0}
   .sec .sub{color:var(--muted);margin:4px 0 16px}
   @media (max-width:700px){ .qbox{grid-template-columns:1fr} }
+  .ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px}
+  .ptab{flex:1 1 auto;font:inherit;font-weight:700;font-size:15px;padding:11px 14px;border:0;border-radius:10px;background:transparent;color:var(--navy);cursor:pointer}
+  .ptab:hover{background:#EEF2F6}
+  .ptab.on{background:var(--gold);color:var(--navy)}
+  .psec{display:none} .psec.on{display:block;margin-top:0}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:4px 0 18px}
   .tab{font:inherit;font-weight:600;font-size:14px;padding:10px 16px;border:0;background:#E4EAF1;color:var(--navy);border-radius:10px 10px 0 0;cursor:pointer}
   .tab.on{background:var(--navy);color:#fff}
@@ -203,14 +208,19 @@
 
 <main>
   <div class="wrap">
-    <section class="draw" id="main-event">
+    <div class="ptabs" id="ptabs">
+      <button class="ptab" data-s="main-event">👑 Main Event</button>
+      <button class="ptab" data-s="qualifying">🎟️ Qualifying</button>
+      <button class="ptab" data-s="doubles">👥 Doubles</button>
+    </div>
+    <section class="draw psec" id="main-event">
       <h2>👑 Main Event Draw</h2>
       <p class="sub">12 players · 3 groups of 4 · the top 2 in each group go through to the knockout. The top 3 seeds were placed in separate groups and everyone else was drawn at random from pots.</p>
       <div class="tabs" id="me-tabs" role="tablist"></div>
       <div id="me-panel"></div>
     </section>
 
-    <section class="draw" id="qualifying">
+    <section class="draw psec" id="qualifying">
       <h2>🎟️ Qualifying Draw</h2>
       <p class="sub"><b>Win your semifinal and you qualify for Oceania Championships.</b> There is no final: both semifinal winners go straight into the main event. The top 2 seeds are placed at opposite ends of the draw, and the other players were drawn at random. Matches are played 1–27 November.</p>
 
@@ -230,7 +240,7 @@
       <p class="drawnote">Same format as Singles: best of 3 sets, first to 6, win by 2.</p>
     </section>
 
-    <section class="sec">
+    <section class="sec psec" id="doubles">
       <h2>👥 Doubles Draw</h2>
       <p class="sub">8 teams, single elimination. Starts Wednesday 2 December.</p>
       <div class="soon"><b>Coming soon.</b> The Doubles draw will be posted on Tuesday 1 December, after sign-ups close on Monday 30 November.</div>
@@ -406,6 +416,21 @@
     panel.onclick = e => { const b = e.target.closest(".glink"); if (b) show(b.dataset.g); };
     const hsh = location.hash.toLowerCase();
     show(hsh === "#knockout" ? "KO" : hsh === "#players" ? "P" : /#group-[abc]/.test(hsh) ? hsh.slice(-1).toUpperCase() : "A");
+  })();
+</script>
+
+<script>
+  // Page tabs: Main Event / Qualifying / Doubles
+  (function () {
+    const btns = [...document.querySelectorAll(".ptab")], secs = [...document.querySelectorAll(".psec")];
+    function go(id, push) {
+      btns.forEach(b => b.classList.toggle("on", b.dataset.s === id));
+      secs.forEach(s => s.classList.toggle("on", s.id === id));
+      if (push) try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    }
+    document.getElementById("ptabs").onclick = e => { const b = e.target.closest(".ptab"); if (b) go(b.dataset.s, true); };
+    const h = location.hash.slice(1).toLowerCase();
+    go(h === "qualifying" || h === "doubles" ? h : "main-event", false);
   })();
 </script>
 </body>
