@@ -281,12 +281,12 @@
 
 <script>
   // ================= MAIN EVENT: edit results here =================
-  // Seeds: 1 Goat(Ninja) · 2 Jaffacoolige · 3 Swords · 4 Goat(Feesh) · 5 soup · 6 PikoBot
-  //        7 icebolt · 8 brosquito · 9 Pioneer · 10 GRUB C G · 11 Sharki · 12 Olivetree
+  // Seeds (Oceania rankings, 29 Nov): 1 Jaffacoolige · 2 Goat(Ninja) · 3 Swords · 4 Goat(Feesh) · 5 soup · 6 PikoBot
+  //        7 icebolt · 8 Pioneer · 9 brosquito · 10 GRUB C G · 11 Sharki · 12 Olivetree
   // To enter a result, fill in sets with the games for each set from the FIRST player's side,
   // e.g. sets: [[6,4],[3,6],[8,6]]. If someone retires, also add winner: "a" or "b" and retired: true.
-  const SEED = { "Goat(Ninja)":1, "Jaffacoolige":2, "Swords ⚔️":3, "Goat(Feesh)":4, "soup":5, "PikoBot":6,
-                 "icebolt":7, "brosquito":8, "Pioneer":9, "GRUB C G":10, "Sharki":11, "Olivetree":12 };
+  const SEED = { "Jaffacoolige":1, "Goat(Ninja)":2, "Swords ⚔️":3, "Goat(Feesh)":4, "soup":5, "PikoBot":6,
+                 "icebolt":7, "Pioneer":8, "brosquito":9, "GRUB C G":10, "Sharki":11, "Olivetree":12 };
   const ROUNDS = ["Round 1 · 1–7 Dec", "Round 2 · 8–14 Dec", "Round 3 · 15–21 Dec"];
   const GROUPS = {
     A: { players: ["Goat(Ninja)", "soup", "icebolt", "GRUB C G"], matches: [
@@ -379,9 +379,9 @@
 
     // Entry list: [player, total time, how they got in]
     const ENTRIES = [
-      ["Goat(Ninja)", "584.802", "Direct"], ["Jaffacoolige", "610.784", "Direct"], ["Swords ⚔️", "620.916", "Direct"],
-      ["Goat(Feesh)", "628.468", "Direct"], ["soup", "650.149", "Direct"], ["PikoBot", "663.599", "Direct"],
-      ["icebolt", "670.735", "Direct"], ["brosquito", "707.585", "Direct"], ["Pioneer", "709.668", "Direct"],
+      ["Jaffacoolige", "582.433", "Direct"], ["Goat(Ninja)", "584.802", "Direct"], ["Swords ⚔️", "620.416", "Direct"],
+      ["Goat(Feesh)", "626.901", "Direct"], ["soup", "650.082", "Direct"], ["PikoBot", "660.166", "Direct"],
+      ["icebolt", "660.868", "Direct"], ["Pioneer", "706.635", "Direct"], ["brosquito", "707.585", "Direct"],
       ["GRUB C G", "713.251", "Direct"], ["Sharki", "728.900", "Qualifier"], ["Olivetree", "734.484", "Qualifier"]
     ];
     function playersView() {
@@ -391,7 +391,7 @@
         ENTRIES.map(([n, t, e], i) => `<tr><td class="pos">${i + 1}</td><td class="l">${esc(n)}</td><td>${SEED[n] <= 6 ? SEED[n] : ""}</td>` +
           `<td><button class="glink" data-g="${grp(n)}">Group ${grp(n)}</button></td><td class="hide-sm">${t}</td>` +
           `<td><span class="ent ${e === "Qualifier" ? "q" : ""}">${e}</span></td></tr>`).join("") +
-        `</tbody></table><div class="key">Players are listed by total time on the Oceania rankings. 10 direct entries plus 2 qualifiers from Qualifying.</div></div>`;
+        `</tbody></table><div class="key">Seeds and order are based on total time on the Oceania rankings (updated 29 November). 10 direct entries plus 2 qualifiers from Qualifying.</div></div>`;
     }
 
     const TABS = [["P", "📋 Players"], ["A", "Group A"], ["B", "Group B"], ["C", "Group C"], ["KO", "🏆 Knockout"]];
