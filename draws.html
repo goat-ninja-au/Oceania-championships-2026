@@ -125,6 +125,36 @@
   .sec h2{font-size:34px;color:var(--navy);margin:0}
   .sec .sub{color:var(--muted);margin:4px 0 16px}
   @media (max-width:700px){ .qbox{grid-template-columns:1fr} }
+  .groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .grp{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(11,37,69,.06)}
+  .grp .gh{background:var(--navy);color:#fff;font-family:"Bebas Neue";font-size:24px;letter-spacing:.04em;padding:6px 14px}
+  .grp table{width:100%;border-collapse:collapse;font-size:14px}
+  .grp th{background:#F0F4F8;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:7px 8px;text-align:center}
+  .grp th:nth-child(2){text-align:left}
+  .grp td{padding:9px 8px;border-top:1px solid var(--line);text-align:center}
+  .grp tbody tr td{background:#fff}
+  .grp td.pl{text-align:left;font-weight:600;color:var(--navy)}
+  .grp td.pl small{color:var(--gold-deep);font-family:"Bebas Neue";font-size:15px;font-weight:400;margin-right:6px}
+  .grp td.pos{font-family:"Bebas Neue";font-size:18px;color:var(--muted);width:26px}
+  .grp tr.adv td{background:var(--teal-soft)!important} .grp tr.adv td.pos{color:var(--teal)}
+  .grp tr.out td{opacity:.55}
+  .gm{border-top:2px solid var(--line);padding:6px 0}
+  .gm .rd{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 14px 2px}
+  .gm .mr{display:flex;align-items:center;gap:8px;padding:5px 14px;font-size:14px}
+  .gm .mr .v{flex:1;min-width:0}
+  .gm .mr .v b{font-weight:600;color:var(--navy)} .gm .mr .v b.lw{color:var(--muted);font-weight:500}
+  .gm .mr .s{font-size:13px;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .gm .mr .s.tbp{color:var(--muted);font-style:italic}
+  .koh{font-size:26px;color:var(--navy);margin:30px 0 0}
+  .ko{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:center}
+  .kcol{display:grid;gap:14px}
+  .kcol .kt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kcol .match .slot{padding:10px 14px}
+  .kcol.fin .match{border:2px solid var(--gold)}
+  .sched{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+  .sched div{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:10px 12px}
+  .sched b{display:block;color:var(--navy);font-size:14px} .sched span{font-size:13px;color:var(--muted)}
+  @media (max-width:900px){ .groups{grid-template-columns:1fr} .ko{grid-template-columns:1fr} .sched{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -147,6 +177,24 @@
 
 <main>
   <div class="wrap">
+    <section class="draw" id="main-event">
+      <h2>👑 Main Event Draw</h2>
+      <p class="sub"><b>12 players, 3 groups of 4.</b> Everyone plays the other 3 players in their group. The top 2 in each group go through to the knockout. The top 3 seeds were placed in separate groups and everyone else was drawn at random from pots.</p>
+      <div class="groups" id="groups"></div>
+      <p class="drawnote"><b>Ranking in each group:</b> 1. matches won · 2. head-to-head · 3. sets won minus sets lost · 4. games won minus games lost. Best of 3 sets, first to 6, win by 2.</p>
+
+      <h3 class="koh">🏆 Knockout</h3>
+      <p class="sub">The 2 group winners with the most match wins go straight to the semifinals. The other 4 players play the quarterfinals.</p>
+      <div class="ko" id="ko"></div>
+      <div class="sched">
+        <div><b>1–21 Dec</b><span>Group stage (one round a week)</span></div>
+        <div><b>22 Dec – 3 Jan</b><span>Christmas break and catch-up</span></div>
+        <div><b>4–10 Jan</b><span>Quarterfinals</span></div>
+        <div><b>11–17 Jan</b><span>Semifinals</span></div>
+        <div><b>18–25 Jan</b><span>Final</span></div>
+      </div>
+    </section>
+
     <section class="draw" id="qualifying">
       <h2>🎟️ Qualifying Draw</h2>
       <p class="sub"><b>Win your semifinal and you qualify for Oceania Championships.</b> There is no final: both semifinal winners go straight into the main event. The top 2 seeds are placed at opposite ends of the draw, and the other players were drawn at random. Matches are played 1–27 November.</p>
@@ -165,12 +213,6 @@
         </div>
       </div>
       <p class="drawnote">Same format as Singles: best of 3 sets, first to 6, win by 2.</p>
-    </section>
-
-    <section class="sec">
-      <h2>👑 Main Event Draw</h2>
-      <p class="sub">12 players, 3 groups of 4. Starts 1 December.</p>
-      <div class="soon"><b>Coming soon.</b> Qualifiers: <b>Sharki</b> and <b>Olivetree</b>. The group draw will be posted here soon.</div>
     </section>
 
     <section class="sec">
@@ -220,6 +262,84 @@
     el.innerHTML = `<small>Qualifier ${n}</small>` + (w ? `<b>${esc(w.name)} ✓</b>` : `<b class="tbd">Winner of Semifinal ${n}</b>`);
     if (w) el.parentElement.classList.add("done");
   });
+</script>
+
+<script>
+  // ================= MAIN EVENT: edit results here =================
+  // Seeds: 1 Goat(Ninja) · 2 Jaffacoolige · 3 Swords · 4 Goat(Feesh) · 5 soup · 6 PikoBot
+  //        7 icebolt · 8 brosquito · 9 Pioneer · 10 GRUB C G · 11 Sharki · 12 Olivetree
+  // To enter a result, fill in sets with the games for each set from the FIRST player's side,
+  // e.g. sets: [[6,4],[3,6],[8,6]]. If someone retires, also add winner: "a" or "b" and retired: true.
+  const SEED = { "Goat(Ninja)":1, "Jaffacoolige":2, "Swords ⚔️":3, "Goat(Feesh)":4, "soup":5, "PikoBot":6,
+                 "icebolt":7, "brosquito":8, "Pioneer":9, "GRUB C G":10, "Sharki":11, "Olivetree":12 };
+  const ROUNDS = ["Round 1 · 1–7 Dec", "Round 2 · 8–14 Dec", "Round 3 · 15–21 Dec"];
+  const GROUPS = {
+    A: { players: ["Goat(Ninja)", "soup", "icebolt", "GRUB C G"], matches: [
+      { r: 1, a: "Goat(Ninja)", b: "GRUB C G", sets: [] }, { r: 1, a: "soup", b: "icebolt", sets: [] },
+      { r: 2, a: "Goat(Ninja)", b: "icebolt", sets: [] },  { r: 2, a: "GRUB C G", b: "soup", sets: [] },
+      { r: 3, a: "Goat(Ninja)", b: "soup", sets: [] },     { r: 3, a: "icebolt", b: "GRUB C G", sets: [] } ] },
+    B: { players: ["Jaffacoolige", "Goat(Feesh)", "brosquito", "Sharki"], matches: [
+      { r: 1, a: "Jaffacoolige", b: "Sharki", sets: [] }, { r: 1, a: "Goat(Feesh)", b: "brosquito", sets: [] },
+      { r: 2, a: "Jaffacoolige", b: "brosquito", sets: [] }, { r: 2, a: "Sharki", b: "Goat(Feesh)", sets: [] },
+      { r: 3, a: "Jaffacoolige", b: "Goat(Feesh)", sets: [] }, { r: 3, a: "brosquito", b: "Sharki", sets: [] } ] },
+    C: { players: ["Swords ⚔️", "PikoBot", "Pioneer", "Olivetree"], matches: [
+      { r: 1, a: "Swords ⚔️", b: "Olivetree", sets: [] }, { r: 1, a: "PikoBot", b: "Pioneer", sets: [] },
+      { r: 2, a: "Swords ⚔️", b: "Pioneer", sets: [] },   { r: 2, a: "Olivetree", b: "PikoBot", sets: [] },
+      { r: 3, a: "Swords ⚔️", b: "PikoBot", sets: [] },   { r: 3, a: "Pioneer", b: "Olivetree", sets: [] } ] }
+  };
+  // Knockout: fill in names once the groups finish (W1 = group winner with most wins, etc.)
+  const KO = {
+    qf1: { label: "Quarterfinal 1", a: null, b: null, ta: "3rd-best group winner", tb: "3rd-best runner-up", sets: [] },
+    qf2: { label: "Quarterfinal 2", a: null, b: null, ta: "Best runner-up", tb: "2nd-best runner-up", sets: [] },
+    sf1: { label: "Semifinal 1", a: null, b: null, ta: "Best group winner (bye)", tb: "Winner of QF2", sets: [] },
+    sf2: { label: "Semifinal 2", a: null, b: null, ta: "2nd-best group winner (bye)", tb: "Winner of QF1", sets: [] },
+    fin: { label: "Final", a: null, b: null, ta: "Winner of SF1", tb: "Winner of SF2", sets: [] }
+  };
+  // ==================================================================
+
+  (function () {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const winOf = m => m.winner || (() => { let a = 0, b = 0; (m.sets || []).forEach(([x, y]) => x > y ? a++ : b++); return a >= 2 ? "a" : b >= 2 ? "b" : null; })();
+    const seedTag = n => SEED[n] ? `<small>[${SEED[n]}]</small>` : "";
+
+    let html = "";
+    for (const [g, G] of Object.entries(GROUPS)) {
+      const st = {}; G.players.forEach(p => st[p] = { p, w: 0, l: 0, sw: 0, sl: 0, gw: 0, gl: 0, pl: 0 });
+      G.matches.forEach(m => {
+        const w = winOf(m); if (!w) return;
+        const A = st[m.a], B = st[m.b];
+        A.pl++; B.pl++;
+        (w === "a" ? A : B).w++; (w === "a" ? B : A).l++;
+        (m.sets || []).forEach(([x, y]) => { A.gw += x; A.gl += y; B.gw += y; B.gl += x; x > y ? (A.sw++, B.sl++) : (B.sw++, A.sl++); });
+      });
+      const h2h = (p, q) => { const m = G.matches.find(m => (m.a === p && m.b === q) || (m.a === q && m.b === p)); const w = m && winOf(m); return !w ? 0 : (m[w] === p ? -1 : 1); };
+      const rows = Object.values(st).sort((x, y) => {
+        if (y.w !== x.w) return y.w - x.w;
+        const tied = Object.values(st).filter(z => z.w === x.w);
+        if (tied.length === 2) { const h = h2h(x.p, y.p); if (h) return h; }
+        return (y.sw - y.sl) - (x.sw - x.sl) || (y.gw - y.gl) - (x.gw - x.gl) || SEED[x.p] - SEED[y.p];
+      });
+      const done = G.matches.every(m => winOf(m));
+      html += `<div class="grp"><div class="gh">Group ${g}</div><table><thead><tr><th></th><th>Player</th><th>W–L</th><th>Sets</th></tr></thead><tbody>` +
+        rows.map((r, i) => `<tr class="${i < 2 ? "adv" : done ? "out" : ""}"><td class="pos">${i + 1}</td><td class="pl">${seedTag(r.p)}${esc(r.p)}</td><td>${r.w}–${r.l}</td><td>${r.sw}–${r.sl}</td></tr>`).join("") +
+        `</tbody></table><div class="gm">` +
+        [1, 2, 3].map(r => `<div class="rd">${ROUNDS[r - 1]}</div>` + G.matches.filter(m => m.r === r).map(m => {
+          const w = winOf(m);
+          const score = w ? (m.sets || []).map(([x, y]) => `${x}–${y}`).join(", ") + (m.retired ? " ret." : "") : "";
+          return `<div class="mr"><span class="v"><b class="${w === "b" ? "lw" : ""}">${esc(m.a)}</b> vs <b class="${w === "a" ? "lw" : ""}">${esc(m.b)}</b></span><span class="s ${w ? "" : "tbp"}">${w ? score : "To be played"}</span></div>`;
+        }).join("")).join("") + `</div></div>`;
+    }
+    document.getElementById("groups").innerHTML = html;
+
+    const slot = (n, t, sets, side, w) => n
+      ? `<div class="slot ${w ? (w === side ? "win" : "lose") : ""}"><span class="seed">${SEED[n] ? "[" + SEED[n] + "]" : ""}</span><span class="pn">${esc(n)}</span>${(sets || []).map(s => `<span class="sc">${side === "a" ? s[0] : s[1]}</span>`).join("")}</div>`
+      : `<div class="slot tbd"><span class="seed"></span><span class="pn">${t}</span></div>`;
+    const card = m => { const w = (m.a && m.b) ? winOf(m) : null; return `<div class="match"><div class="mh"><span>${m.label}</span><span>${w ? "Result" : "To be played"}</span></div>${slot(m.a, m.ta, m.sets, "a", w)}${slot(m.b, m.tb, m.sets, "b", w)}</div>`; };
+    document.getElementById("ko").innerHTML =
+      `<div class="kcol"><div class="kt">Quarterfinals · 4–10 Jan</div>${card(KO.qf1)}${card(KO.qf2)}</div>` +
+      `<div class="kcol"><div class="kt">Semifinals · 11–17 Jan</div>${card(KO.sf2)}${card(KO.sf1)}</div>` +
+      `<div class="kcol fin"><div class="kt">Final · 18–25 Jan</div>${card(KO.fin)}</div>`;
+  })();
 </script>
 </body>
 </html>
