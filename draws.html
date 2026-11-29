@@ -99,7 +99,8 @@
   .slot.win .sc{color:#7A5A0F}
   .mnote{font-size:13px;color:var(--muted);padding:7px 14px;border-top:1px solid var(--line);background:#FAFBFC}
   .slot.win{background:var(--gold-soft)} .slot.win .pn{color:#7A5A0F}
-  .slot.lose{opacity:.5}
+  .slot.lose .pn,.slot.lose .seed,.slot.lose .sc{opacity:.5}
+  .ret{font-size:12px;font-weight:600;color:#B7791F;background:#FCEFD6;border-radius:8px;padding:3px 9px;margin-left:8px}
   .slot.tbd .pn{color:var(--muted);font-weight:500;font-style:italic}
   .qbadge{font-size:11px;font-weight:700;color:#1E8449;background:#E3F6EA;border-radius:999px;padding:2px 8px;margin-left:6px}
   .conn{height:100%;display:flex;align-items:center;justify-content:center}
@@ -189,24 +190,24 @@
 
   // ---- Qualifying draw: edit results here ----
   // When a match is played, fill in the games won in each set, e.g. scoreA: [6, 6], scoreB: [0, 1],
-  // set winner to "a" or "b", and add a note if needed (e.g. "Milky retired").
+  // set winner to "a" or "b". If a player retires, add retired: "a" or "b".
   const DRAW = {
-    sf1:   { label: "Semifinal 1", a: { seed: 1, name: "Sharki" },    b: { seed: "", name: "Milky" },       scoreA: [5], scoreB: [0], winner: "a", note: "Milky retired" },
+    sf1:   { label: "Semifinal 1", a: { seed: 1, name: "Sharki" },    b: { seed: "", name: "Milky" },       scoreA: [5], scoreB: [0], winner: "a", retired: "b" },
     sf2:   { label: "Semifinal 2", a: { seed: 2, name: "Olivetree" }, b: { seed: "", name: "DragonFlame" }, scoreA: [6, 6], scoreB: [0, 1], winner: "a" },
   };
 
-  function slotHTML(p, score, state, qualified, champ) {
+  function slotHTML(p, score, state, qualified, champ, retired) {
     if (!p) return `<div class="slot tbd"><span class="seed"></span><span class="pn">${state}</span></div>`;
     const tag = champ ? '<span class="qbadge gold">🏆 QUALIFYING CHAMPION</span>' : qualified ? '<span class="qbadge">✓ QUALIFIED</span>' : "";
-    return `<div class="slot ${state}"><span class="seed">${p.seed ? "[" + p.seed + "]" : ""}</span><span class="pn">${esc(p.name)}${tag}</span>${[].concat(score).filter(x => x !== "").map(x => `<span class="sc">${esc(x)}</span>`).join("")}</div>`;
+    return `<div class="slot ${state}"><span class="seed">${p.seed ? "[" + p.seed + "]" : ""}</span><span class="pn">${esc(p.name)}${tag}</span>${retired ? '<span class="ret">Retired</span>' : ""}${[].concat(score).filter(x => x !== "").map(x => `<span class="sc">${esc(x)}</span>`).join("")}</div>`;
   }
   function matchHTML(m, a, b, opts) {
     const st = side => m.winner ? (m.winner === side ? "win" : "lose") : "";
-    const status = m.winner ? (m.note ? "Result · " + esc(m.note) : "Result") : "To be played";
+    const status = m.winner ? "Result" : "To be played";
     return `<div class="mh"><span>${m.label}</span><span>${status}</span></div>` +
       `<div class="stake">${opts.stake}</div>` +
-      slotHTML(a, m.scoreA, a ? st("a") : opts.tbdA, opts.semi && m.winner === "a", opts.final && m.winner === "a") +
-      slotHTML(b, m.scoreB, b ? st("b") : opts.tbdB, opts.semi && m.winner === "b", opts.final && m.winner === "b");
+      slotHTML(a, m.scoreA, a ? st("a") : opts.tbdA, opts.semi && m.winner === "a", opts.final && m.winner === "a", m.retired === "a") +
+      slotHTML(b, m.scoreB, b ? st("b") : opts.tbdB, opts.semi && m.winner === "b", opts.final && m.winner === "b", m.retired === "b");
   }
   const winnerOf = m => m.winner ? m[m.winner] : null;
   const SEMI = { semi: true, stake: "⭐ Winner qualifies for Oceania Championships" };
