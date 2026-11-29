@@ -356,9 +356,15 @@
       return h;
     }
 
+    // Set KO_READY to true once the groups are finished and the KO names are filled in.
+    const KO_READY = false;
     function koView() {
+      if (!KO_READY) return `<div class="panel"><div class="ph"><h3>🏆 Knockout</h3></div>
+        <div style="padding:22px 18px;color:var(--muted)"><b style="color:var(--navy);font-size:17px">Coming after the group stage.</b><br>
+        The knockout draw will be posted once all group matches are played (by Sun 21 December). The top 2 from each group go through, and the 2 group winners with the most match wins get a bye to the semifinals.</div>
+        <div class="sched"><div><b>By 21 Dec</b><span>Group stage</span></div><div><b>4–10 Jan</b><span>Quarterfinals</span></div><div><b>11–17 Jan</b><span>Semifinals</span></div><div><b>18–25 Jan</b><span>Final</span></div></div></div>`;
       const c = k => card(KO[k].label, KO[k], KO[k].ta, KO[k].tb);
-      return `<div class="panel"><div class="ph"><h3>🏆 Knockout</h3><span class="due">Group winners and runners-up are ranked #1–#3 by match wins. Group winners #1 and #2 get a bye.</span></div>
+      return `<div class="panel"><div class="ph"><h3>🏆 Knockout</h3></div>
         <div class="kogrid">
           <div class="kcol2"><div class="kt">Quarterfinals</div>${c("qf1")}${c("qf2")}</div>
           <div class="kcol2"><div class="kt">Semifinals</div>${c("sf2")}${c("sf1")}</div>
