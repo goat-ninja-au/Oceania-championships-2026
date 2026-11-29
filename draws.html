@@ -281,12 +281,12 @@
 
 <script>
   // ================= MAIN EVENT: edit results here =================
-  // Seeds (Oceania rankings, 29 Nov): 1 Jaffacoolige · 2 Goat(Ninja) · 3 Swords · 4 Goat(Feesh) · 5 soup · 6 PikoBot
-  //        7 icebolt · 8 Pioneer · 9 brosquito · 10 GRUB C G · 11 Sharki · 12 Olivetree
+  // Seeds (Oceania rankings, 29 Nov): 1 Goat(Ninja) · 2 Jaffacoolige · 3 Swords · 4 Goat(Feesh) · 5 soup · 6 PikoBot
+  //        7 icebolt · 8 brosquito · 9 Pioneer · 10 GRUB C G · 11 Sharki · 12 Olivetree
   // To enter a result, fill in sets with the games for each set from the FIRST player's side,
   // e.g. sets: [[6,4],[3,6],[8,6]]. If someone retires, also add winner: "a" or "b" and retired: true.
-  const SEED = { "Jaffacoolige":1, "Goat(Ninja)":2, "Swords ⚔️":3, "Goat(Feesh)":4, "soup":5, "PikoBot":6,
-                 "icebolt":7, "Pioneer":8, "brosquito":9, "GRUB C G":10, "Sharki":11, "Olivetree":12 };
+  const SEED = { "Goat(Ninja)":1, "Jaffacoolige":2, "Swords ⚔️":3, "Goat(Feesh)":4, "soup":5, "PikoBot":6,
+                 "icebolt":7, "brosquito":8, "Pioneer":9, "GRUB C G":10, "Sharki":11, "Olivetree":12 };
   const ROUNDS = ["Round 1 · 1–7 Dec", "Round 2 · 8–14 Dec", "Round 3 · 15–21 Dec"];
   const GROUPS = {
     A: { players: ["Goat(Ninja)", "soup", "icebolt", "GRUB C G"], matches: [
@@ -379,10 +379,10 @@
 
     // Entry list: [player, total time, how they got in]
     const ENTRIES = [
-      ["Jaffacoolige", "582.433", "Direct"], ["Goat(Ninja)", "584.802", "Direct"], ["Swords ⚔️", "620.416", "Direct"],
-      ["Goat(Feesh)", "626.901", "Direct"], ["soup", "650.082", "Direct"], ["PikoBot", "660.166", "Direct"],
-      ["icebolt", "660.868", "Direct"], ["Pioneer", "706.635", "Direct"], ["brosquito", "707.585", "Direct"],
-      ["GRUB C G", "713.251", "Direct"], ["Sharki", "728.900", "Qualifier"], ["Olivetree", "734.484", "Qualifier"]
+      ["Goat(Ninja)", "570.217", "Direct"], ["Jaffacoolige", "582.433", "Direct"], ["Swords ⚔️", "619.749", "Direct"],
+      ["Goat(Feesh)", "625.151", "Direct"], ["soup", "646.649", "Direct"], ["PikoBot", "660.166", "Direct"],
+      ["icebolt", "660.401", "Direct"], ["brosquito", "689.052", "Direct"], ["Pioneer", "697.019", "Direct"],
+      ["GRUB C G", "713.251", "Direct"], ["Sharki", "718.866", "Qualifier"], ["Olivetree", "734.484", "Qualifier"]
     ];
     function playersView() {
       const grp = n => Object.keys(GROUPS).find(g => GROUPS[g].players.includes(n));
