@@ -406,16 +406,16 @@
 
     const TABS = [["P", "📋 Players"], ["A", "Group A"], ["B", "Group B"], ["C", "Group C"], ["KO", "🏆 Knockout"]];
     const tabs = document.getElementById("me-tabs"), panel = document.getElementById("me-panel");
-    function show(k) {
+    function show(k, push = true) {
       [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));
       panel.innerHTML = k === "KO" ? koView() : k === "P" ? playersView() : groupView(k);
-      try { history.replaceState(null, "", "#" + (k === "KO" ? "knockout" : k === "P" ? "players" : "group-" + k.toLowerCase())); } catch (e) {}
+      if (push) try { history.replaceState(null, "", "#" + (k === "KO" ? "knockout" : k === "P" ? "players" : "group-" + k.toLowerCase())); } catch (e) {}
     }
     tabs.innerHTML = TABS.map(([k, t]) => `<button class="tab" data-k="${k}" role="tab">${t}</button>`).join("");
     tabs.onclick = e => { const b = e.target.closest(".tab"); if (b) show(b.dataset.k); };
     panel.onclick = e => { const b = e.target.closest(".glink"); if (b) show(b.dataset.g); };
     const hsh = location.hash.toLowerCase();
-    show(hsh === "#knockout" ? "KO" : hsh === "#players" ? "P" : /#group-[abc]/.test(hsh) ? hsh.slice(-1).toUpperCase() : "A");
+    show(hsh === "#knockout" ? "KO" : hsh === "#players" ? "P" : /#group-[abc]/.test(hsh) ? hsh.slice(-1).toUpperCase() : "A", false);
   })();
 </script>
 
