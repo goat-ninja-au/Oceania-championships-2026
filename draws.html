@@ -388,11 +388,10 @@
     function playersView() {
       const grp = n => Object.keys(GROUPS).find(g => GROUPS[g].players.includes(n));
       return `<div class="panel"><div class="ph"><h3>📋 Entry list</h3><div><span class="pill">12 players</span><span class="pill">6 seeds</span></div></div>
-        <table class="st-t"><thead><tr><th></th><th class="l">Player</th><th>Seed</th><th>Group</th><th class="hide-sm">Total time</th><th>Entry</th></tr></thead><tbody>` +
-        ENTRIES.map(([n, t, e], i) => `<tr><td class="pos">${i + 1}</td><td class="l">${esc(n)}${QUAL.includes(n) ? '<small style="color:var(--gold-deep);margin-left:5px">(Q)</small>' : ""}</td><td>${SEED[n] <= 6 ? SEED[n] : ""}</td>` +
-          `<td><button class="glink" data-g="${grp(n)}">Group ${grp(n)}</button></td><td class="hide-sm">${t}</td>` +
-          `<td><span class="ent ${e === "Qualifier" ? "q" : ""}">${e}</span></td></tr>`).join("") +
-        `</tbody></table><div class="key">Seeds and order are based on total time on the Oceania rankings (updated 29 November). 10 direct entries plus 2 qualifiers from Qualifying.</div></div>`;
+        <table class="st-t"><thead><tr><th></th><th class="l">Player</th><th>Seed</th><th>Total time</th><th>Entry</th></tr></thead><tbody>` +
+        ENTRIES.map(([n, t, e], i) => `<tr><td class="pos">${i + 1}</td><td class="l">${esc(n)}</td><td>${SEED[n] <= 6 ? SEED[n] : ""}</td>` +
+          `<td>${t}</td><td><span class="ent ${e === "Qualifier" ? "q" : ""}">${e === "Qualifier" ? "Q" : "DA"}</span></td></tr>`).join("") +
+        `</tbody></table><div class="key">Seeds and order are based on total time on the Oceania rankings (updated 29 November). DA = direct acceptance · Q = qualifier.</div></div>`;
     }
 
     const TABS = [["P", "📋 Players"], ["A", "Group A"], ["B", "Group B"], ["C", "Group C"], ["KO", "🏆 Knockout"]];
