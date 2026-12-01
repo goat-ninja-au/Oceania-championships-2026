@@ -179,6 +179,8 @@
   .ent{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#EEF2F6;color:var(--muted)}
   .ent.q{background:var(--gold-soft);color:#7A5A0F}
   #dbl .mc2 .nm{white-space:normal}
+  .swipe{display:none;font-size:12px;color:var(--muted);padding:10px 18px 0}
+  @media (max-width:820px){ .swipe{display:block} }
   .bwrap{overflow-x:auto;padding:20px 18px 24px}
   .bk{display:grid;grid-template-columns:minmax(230px,1fr) 40px minmax(230px,1fr) 40px minmax(230px,1fr);grid-template-rows:auto repeat(4,minmax(98px,auto));row-gap:14px;min-width:780px}
   .bh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;grid-row:1}
@@ -501,7 +503,7 @@
     const order = Object.keys(DT).sort((x, y) => (DT[x][0] || 99) - (DT[y][0] || 99) || x.localeCompare(y));
     document.getElementById("dbl").innerHTML =
       `<div class="panel"><div class="ph"><h3>🏆 Bracket</h3><span class="due">One set, first to 6</span></div>
-        <div class="bwrap"><div class="bk">
+        <div class="swipe">Swipe to see the full bracket →</div><div class="bwrap"><div class="bk">
           <div class="bh" style="grid-column:1">Quarterfinals · 2–13 Dec</div><div class="bh" style="grid-column:3">Semifinals · 14–21 Dec</div><div class="bh" style="grid-column:5">Final · 4–10 Jan</div>
           <div class="bc" style="grid-column:1;grid-row:2">${card(DBL.qf1)}</div>
           <div class="bc" style="grid-column:1;grid-row:3">${card(DBL.qf2)}</div>
