@@ -179,6 +179,30 @@
   .ent{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#EEF2F6;color:var(--muted)}
   .ent.q{background:var(--gold-soft);color:#7A5A0F}
   #dbl .mc2 .nm{white-space:normal}
+  .bwrap{overflow-x:auto;padding:20px 18px 24px}
+  .bk{display:grid;grid-template-columns:minmax(230px,1fr) 40px minmax(230px,1fr) 40px minmax(230px,1fr);grid-template-rows:auto repeat(4,minmax(98px,auto));row-gap:14px;min-width:780px}
+  .bh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;grid-row:1}
+  .bc{display:flex;align-items:center}
+  .bc>*{width:100%}
+  .bm{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(11,37,69,.04)}
+  .bm.fin{border:2px solid var(--gold)}
+  .bt{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:14px;font-weight:600;color:var(--navy);min-height:22px}
+  .bt+.bt{border-top:1px solid var(--line)}
+  .bt .s{min-width:26px;font-size:12px;color:var(--gold-deep);font-weight:700}
+  .bt .n{flex:1;min-width:0}
+  .bt.tbd .n{color:#9AA5B1;font-style:italic;font-weight:500}
+  .bt.bye{background:#F7F9FB} .bt.bye .n{color:#9AA5B1;font-weight:500}
+  .bt.won{background:var(--gold-soft)} .bt.lost .n{color:#9AA5B1}
+  .bt .ck{color:#2FA84F;font-weight:800}
+  .bt .sc{width:28px;height:26px;display:grid;place-items:center;border-radius:6px;background:#F0F3F7;color:#7B8794;font-weight:700}
+  .bt.won .sc{background:var(--navy);color:#fff}
+  .cn{position:relative}
+  .cn::before{content:"";position:absolute;left:0;right:50%;top:25%;bottom:25%;border:2px solid #C3CFDB;border-left:0;border-radius:0 8px 8px 0}
+  .cn::after{content:"";position:absolute;left:50%;right:0;top:50%;border-top:2px solid #C3CFDB}
+  .fwrap{position:relative}
+  .champ{position:absolute;left:0;right:0;top:calc(100% + 16px);border:2px solid var(--gold);border-radius:12px;padding:12px;text-align:center;background:linear-gradient(180deg,#fff,var(--gold-soft));font-size:22px}
+  .champ b{display:block;font-family:"Bebas Neue";font-size:26px;color:var(--navy);font-weight:400;letter-spacing:.03em}
+  .champ span{display:block;font-size:12px;color:var(--muted)}
   .kogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;align-items:center}
   .kcol2{display:grid;gap:14px}
   .kcol2 .kt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -448,7 +472,7 @@
     qf1: { label: "Quarterfinal 1", a: "Goat(Ninja) & Jaffacoolige", b: null, bye: true },
     qf2: { label: "Quarterfinal 2", a: "Olivetree & PikoBot", b: "Milky & UFO", score: [] },
     qf3: { label: "Quarterfinal 3", a: "Goat(Feesh) & Swords", b: "Vypher & DragonFlame", score: [] },
-    qf4: { label: "Quarterfinal 4", a: "Joshy & soup", b: "Pio & Echo", score: [] },
+    qf4: { label: "Quarterfinal 4", a: "Pio & Echo", b: "Joshy & soup", score: [] },
     sf1: { label: "Semifinal 1", score: [] },
     sf2: { label: "Semifinal 2", score: [] },
     fin: { label: "Final", score: [] }
@@ -463,31 +487,38 @@
     DBL.fin.a = team(DBL.sf1); DBL.fin.b = team(DBL.sf2); DBL.fin.ta = "Winner of SF1"; DBL.fin.tb = "Winner of SF2";
     const seed = t => t && DT[t] && DT[t][0] ? `[${DT[t][0]}]` : "";
 
-    function card(m) {
+    function card(m, cls) {
       const w = win(m), done = w && !m.bye;
       const row = (t, tbd, side) => {
-        if (m.bye && side === "b") return `<div class="r"><span class="sd"></span><span class="nm tbd">Bye</span></div>`;
-        const cls = done ? (w === side ? "w" : "l") : (m.bye ? "w" : "");
-        const sc = done && m.score && m.score.length === 2 ? (() => { const me = side === "a" ? m.score[0] : m.score[1], op = side === "a" ? m.score[1] : m.score[0]; return `<span class="bx ${me > op ? "b" : ""}">${me}</span>`; })() : "";
-        return `<div class="r ${cls}"><span class="sd">${seed(t)}</span><span class="nm ${t ? "" : "tbd"}">${t ? esc(t) : tbd}</span><span class="ck">${(done || m.bye) && w === side ? "✓" : ""}</span>${sc}</div>`;
+        if (m.bye && side === "b") return `<div class="bt bye"><span class="s"></span><span class="n">Bye</span></div>`;
+        const st = done ? (w === side ? "won" : "lost") : (m.bye ? "won" : "");
+        const sc = done && m.score && m.score.length === 2 ? `<span class="sc">${side === "a" ? m.score[0] : m.score[1]}</span>` : "";
+        return `<div class="bt ${st} ${t ? "" : "tbd"}"><span class="s">${seed(t)}</span><span class="n">${t ? esc(t) : tbd}</span>${(done || m.bye) && w === side ? '<span class="ck">✓</span>' : ""}${sc}</div>`;
       };
-      const chip = m.bye ? '<span class="chip up">Bye</span>' : done ? '<span class="chip fin">Final</span>' : '<span class="chip up">Upcoming</span>';
-      return `<div class="mc2"><div class="h"><span>${m.label}</span>${chip}</div>${row(m.a, m.ta, "a")}${row(m.b, m.tb, "b")}</div>`;
+      return `<div class="bm ${cls || ""}" title="${m.label}">${row(m.a, m.ta, "a")}${row(m.b, m.tb, "b")}</div>`;
     }
-
+    const champ = team(DBL.fin);
     const order = Object.keys(DT).sort((x, y) => (DT[x][0] || 99) - (DT[y][0] || 99) || x.localeCompare(y));
     document.getElementById("dbl").innerHTML =
+      `<div class="panel"><div class="ph"><h3>🏆 Bracket</h3><span class="due">One set, first to 6</span></div>
+        <div class="bwrap"><div class="bk">
+          <div class="bh" style="grid-column:1">Quarterfinals · 2–13 Dec</div><div class="bh" style="grid-column:3">Semifinals · 14–21 Dec</div><div class="bh" style="grid-column:5">Final · 4–10 Jan</div>
+          <div class="bc" style="grid-column:1;grid-row:2">${card(DBL.qf1)}</div>
+          <div class="bc" style="grid-column:1;grid-row:3">${card(DBL.qf2)}</div>
+          <div class="bc" style="grid-column:1;grid-row:4">${card(DBL.qf3)}</div>
+          <div class="bc" style="grid-column:1;grid-row:5">${card(DBL.qf4)}</div>
+          <div class="cn" style="grid-column:2;grid-row:2/4"></div><div class="cn" style="grid-column:2;grid-row:4/6"></div>
+          <div class="bc" style="grid-column:3;grid-row:2/4">${card(DBL.sf1)}</div>
+          <div class="bc" style="grid-column:3;grid-row:4/6">${card(DBL.sf2)}</div>
+          <div class="cn" style="grid-column:4;grid-row:2/6"></div>
+          <div class="bc" style="grid-column:5;grid-row:2/6"><div class="fwrap">${card(DBL.fin, "fin")}
+            <div class="champ">🏆<b>${champ ? esc(champ) : "Champions"}</b><span>A$20 each · runners-up A$10 each</span></div></div></div>
+        </div></div>
+        <div class="key"><b>Rules:</b> rounds 1–2, both teammates must qualify before both opponents · round 3, only one teammate needs to win · if an outsider wins the final round, no point.</div></div>` +
       `<div class="panel"><div class="ph"><h3>📋 Teams</h3><div><span class="pill">7 teams</span><span class="pill">4 seeds</span></div></div>
         <table class="st-t"><thead><tr><th></th><th class="l">Team</th><th>Seed</th><th>Combined time</th></tr></thead><tbody>` +
-        order.map((t, i) => `<tr><td class="pos">${i + 1}</td><td class="l">${esc(t)}</td><td>${DT[t][0]}</td><td>${DT[t][1]}</td></tr>`).join("") +
-      `</tbody></table><div class="key">Combined time = both players' total times on the Oceania rankings added together.</div></div>` +
-      `<div class="panel"><div class="ph"><h3>🏆 Bracket</h3><span class="due">One set, first to 6</span></div>
-        <div class="kogrid">
-          <div class="kcol2"><div class="kt">Quarterfinals · 2–13 Dec</div>${card(DBL.qf1)}${card(DBL.qf2)}${card(DBL.qf3)}${card(DBL.qf4)}</div>
-          <div class="kcol2"><div class="kt">Semifinals · 14–21 Dec</div>${card(DBL.sf1)}${card(DBL.sf2)}</div>
-          <div class="kcol2 fin"><div class="kt">Final · 4–10 Jan</div>${card(DBL.fin)}</div>
-        </div>
-        <div class="key"><b>Rules:</b> rounds 1–2, both teammates must qualify before both opponents · round 3, only one teammate needs to win · if an outsider wins the final round, no point. Prize: A$20 each for the winners, A$10 each for the runners-up.</div></div>`;
+        order.map((t, i) => `<tr><td class="pos">${i + 1}</td><td class="l">${esc(t)}</td><td>${DT[t][0] ? "[" + DT[t][0] + "]" : ""}</td><td>${DT[t][1]}</td></tr>`).join("") +
+      `</tbody></table><div class="key">Combined time = both players' total times on the Oceania rankings added together.</div></div>`;
   })();
 </script>
 </body>
