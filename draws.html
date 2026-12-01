@@ -178,6 +178,7 @@
   .glink:hover{background:var(--navy);color:#fff}
   .ent{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#EEF2F6;color:var(--muted)}
   .ent.q{background:var(--gold-soft);color:#7A5A0F}
+  #dbl .mc2 .nm{white-space:normal}
   .kogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;align-items:center}
   .kcol2{display:grid;gap:14px}
   .kcol2 .kt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -240,10 +241,10 @@
       <p class="drawnote">Same format as Singles: best of 3 sets, first to 6, win by 2.</p>
     </section>
 
-    <section class="sec psec" id="doubles">
+    <section class="draw psec" id="doubles">
       <h2>👥 Doubles Draw</h2>
-      <p class="sub">8 teams, single elimination. Starts Wednesday 2 December.</p>
-      <div class="soon"><b>Coming soon.</b> The Doubles draw will be posted on Tuesday 1 December, after sign-ups close on Monday 30 November.</div>
+      <p class="sub"><b>7 teams, single elimination.</b> Teams are seeded by both players' total times added together. The top 4 teams are seeded, the #1 seed gets a bye, and the other 3 teams were drawn at random.</p>
+      <div id="dbl"></div>
     </section>
   </div>
 </main>
@@ -431,6 +432,62 @@
     document.getElementById("ptabs").onclick = e => { const b = e.target.closest(".ptab"); if (b) go(b.dataset.s, true); };
     const h = location.hash.slice(1).toLowerCase();
     go(h === "qualifying" || h === "doubles" ? h : "main-event", false);
+  })();
+</script>
+
+<script>
+  // ================= DOUBLES: edit results here =================
+  // One set, first to 6. Enter the score from the FIRST team's side, e.g. score: [6, 4].
+  // If a team withdraws, add winner: "a" or "b".
+  const DT = {   // team: [seed (top 4 only), combined time]
+    "Goat(Ninja) & Jaffacoolige": [1, "1152.650"], "Joshy & soup": [2, "1180.663"],
+    "Goat(Feesh) & Swords": [3, "1244.900"], "Olivetree & PikoBot": [4, "1394.650"],
+    "Milky & UFO": ["", "—"], "Pio & Echo": ["", "1415.569"], "Vypher & DragonFlame": ["", "2030.527"]
+  };
+  const DBL = {
+    qf1: { label: "Quarterfinal 1", a: "Goat(Ninja) & Jaffacoolige", b: null, bye: true },
+    qf2: { label: "Quarterfinal 2", a: "Olivetree & PikoBot", b: "Milky & UFO", score: [] },
+    qf3: { label: "Quarterfinal 3", a: "Goat(Feesh) & Swords", b: "Vypher & DragonFlame", score: [] },
+    qf4: { label: "Quarterfinal 4", a: "Joshy & soup", b: "Pio & Echo", score: [] },
+    sf1: { label: "Semifinal 1", score: [] },
+    sf2: { label: "Semifinal 2", score: [] },
+    fin: { label: "Final", score: [] }
+  };
+  // ===============================================================
+  (function () {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const win = m => m.bye ? "a" : (m.winner || (m.a && m.b && m.score && m.score.length === 2 && m.score[0] !== m.score[1] ? (m.score[0] > m.score[1] ? "a" : "b") : null));
+    const team = m => { const w = win(m); return w ? m[w] : null; };
+    DBL.sf1.a = team(DBL.qf1); DBL.sf1.b = team(DBL.qf2); DBL.sf1.ta = "Winner of QF1"; DBL.sf1.tb = "Winner of QF2";
+    DBL.sf2.a = team(DBL.qf3); DBL.sf2.b = team(DBL.qf4); DBL.sf2.ta = "Winner of QF3"; DBL.sf2.tb = "Winner of QF4";
+    DBL.fin.a = team(DBL.sf1); DBL.fin.b = team(DBL.sf2); DBL.fin.ta = "Winner of SF1"; DBL.fin.tb = "Winner of SF2";
+    const seed = t => t && DT[t] && DT[t][0] ? `[${DT[t][0]}]` : "";
+
+    function card(m) {
+      const w = win(m), done = w && !m.bye;
+      const row = (t, tbd, side) => {
+        if (m.bye && side === "b") return `<div class="r"><span class="sd"></span><span class="nm tbd">Bye</span></div>`;
+        const cls = done ? (w === side ? "w" : "l") : (m.bye ? "w" : "");
+        const sc = done && m.score && m.score.length === 2 ? (() => { const me = side === "a" ? m.score[0] : m.score[1], op = side === "a" ? m.score[1] : m.score[0]; return `<span class="bx ${me > op ? "b" : ""}">${me}</span>`; })() : "";
+        return `<div class="r ${cls}"><span class="sd">${seed(t)}</span><span class="nm ${t ? "" : "tbd"}">${t ? esc(t) : tbd}</span><span class="ck">${(done || m.bye) && w === side ? "✓" : ""}</span>${sc}</div>`;
+      };
+      const chip = m.bye ? '<span class="chip up">Bye</span>' : done ? '<span class="chip fin">Final</span>' : '<span class="chip up">Upcoming</span>';
+      return `<div class="mc2"><div class="h"><span>${m.label}</span>${chip}</div>${row(m.a, m.ta, "a")}${row(m.b, m.tb, "b")}</div>`;
+    }
+
+    const order = Object.keys(DT).sort((x, y) => (DT[x][0] || 99) - (DT[y][0] || 99) || x.localeCompare(y));
+    document.getElementById("dbl").innerHTML =
+      `<div class="panel"><div class="ph"><h3>📋 Teams</h3><div><span class="pill">7 teams</span><span class="pill">4 seeds</span></div></div>
+        <table class="st-t"><thead><tr><th></th><th class="l">Team</th><th>Seed</th><th>Combined time</th></tr></thead><tbody>` +
+        order.map((t, i) => `<tr><td class="pos">${i + 1}</td><td class="l">${esc(t)}</td><td>${DT[t][0]}</td><td>${DT[t][1]}</td></tr>`).join("") +
+      `</tbody></table><div class="key">Combined time = both players' total times on the Oceania rankings added together.</div></div>` +
+      `<div class="panel"><div class="ph"><h3>🏆 Bracket</h3><span class="due">One set, first to 6</span></div>
+        <div class="kogrid">
+          <div class="kcol2"><div class="kt">Quarterfinals · 2–13 Dec</div>${card(DBL.qf1)}${card(DBL.qf2)}${card(DBL.qf3)}${card(DBL.qf4)}</div>
+          <div class="kcol2"><div class="kt">Semifinals · 14–21 Dec</div>${card(DBL.sf1)}${card(DBL.sf2)}</div>
+          <div class="kcol2 fin"><div class="kt">Final · 4–10 Jan</div>${card(DBL.fin)}</div>
+        </div>
+        <div class="key"><b>Rules:</b> rounds 1–2, both teammates must qualify before both opponents · round 3, only one teammate needs to win · if an outsider wins the final round, no point. Prize: A$20 each for the winners, A$10 each for the runners-up.</div></div>`;
   })();
 </script>
 </body>
