@@ -205,6 +205,14 @@
   .champ{position:absolute;left:0;right:0;top:calc(100% + 16px);border:2px solid var(--gold);border-radius:12px;padding:12px;text-align:center;background:linear-gradient(180deg,#fff,var(--gold-soft));font-size:22px}
   .champ b{display:block;font-family:"Bebas Neue";font-size:26px;color:var(--navy);font-weight:400;letter-spacing:.03em}
   .champ span{display:block;font-size:12px;color:var(--muted)}
+  .chip.live{background:#FFF1E0;color:#C2570C;display:inline-flex;align-items:center;gap:6px}
+  .chip.live i,.lvbar i{width:7px;height:7px;border-radius:50%;background:#F97316;animation:lvp 1.4s ease-in-out infinite}
+  @keyframes lvp{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.chip.live i,.lvbar i{animation:none}}
+  .mc2.lv{border-color:#F9C28C}
+  .bx.cur,.sc.cur{background:#fff!important;color:#C2570C!important;box-shadow:inset 0 0 0 2px #F9A35B;font-weight:700}
+  .bm.lv{border-color:#F9C28C}
+  .lvbar{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C2570C;background:#FFF1E0;padding:4px 12px}
   .kogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px;align-items:center}
   .kcol2{display:grid;gap:14px}
   .kcol2 .kt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -322,17 +330,19 @@
   //        7 icebolt · 8 brosquito · 9 Pioneer · 10 GRUB C G · 11 Echo · 12 Olivetree
   // To enter a result, fill in sets with the games for each set from the FIRST player's side,
   // e.g. sets: [[6,4],[3,6],[8,6]]. If someone retires, also add winner: "a" or "b" and retired: true.
+  // Match started but not finished? Add live: true. The last set in the list is the one still being played.
+  // When it finishes, put in the final score and delete live: true.
   const SEED = { "Goat(Ninja)":1, "Jaffacoolige":2, "Swords ⚔️":3, "Goat(Feesh)":4, "soup":5, "PikoBot":6,
                  "icebolt":7, "brosquito":8, "Pioneer":9, "GRUB C G":10, "Echo":11, "Olivetree":12 };
   const ROUNDS = ["Round 1 · 1–7 Dec", "Round 2 · 8–14 Dec", "Round 3 · 15–21 Dec"];
   const GROUPS = {
     A: { players: ["Goat(Ninja)", "soup", "icebolt", "GRUB C G"], matches: [
       { r: 1, a: "Goat(Ninja)", b: "GRUB C G", sets: [] }, { r: 1, a: "soup", b: "icebolt", sets: [[6,2],[3,6],[6,3]] },
-      { r: 2, a: "Goat(Ninja)", b: "icebolt", sets: [] },  { r: 2, a: "GRUB C G", b: "soup", sets: [] },
+      { r: 2, a: "Goat(Ninja)", b: "icebolt", sets: [[3,4]], live: true },  { r: 2, a: "GRUB C G", b: "soup", sets: [] },
       { r: 3, a: "Goat(Ninja)", b: "soup", sets: [] },     { r: 3, a: "icebolt", b: "GRUB C G", sets: [[6,2],[6,2]] } ] },
     B: { players: ["Jaffacoolige", "Goat(Feesh)", "brosquito", "Echo"], matches: [
       { r: 1, a: "Jaffacoolige", b: "Echo", sets: [] }, { r: 1, a: "Goat(Feesh)", b: "brosquito", sets: [] },
-      { r: 2, a: "Jaffacoolige", b: "brosquito", sets: [] }, { r: 2, a: "Echo", b: "Goat(Feesh)", sets: [] },
+      { r: 2, a: "Jaffacoolige", b: "brosquito", sets: [] }, { r: 2, a: "Echo", b: "Goat(Feesh)", sets: [[3,6],[0,3]], live: true },
       { r: 3, a: "Jaffacoolige", b: "Goat(Feesh)", sets: [] }, { r: 3, a: "brosquito", b: "Echo", sets: [] } ] },
     C: { players: ["Swords ⚔️", "PikoBot", "Pioneer", "Olivetree"], matches: [
       { r: 1, a: "Swords ⚔️", b: "Olivetree", sets: [] }, { r: 1, a: "PikoBot", b: "Pioneer", sets: [] },
@@ -351,7 +361,7 @@
 
   (function () {
     const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const winOf = m => m.winner || (() => { let a = 0, b = 0; (m.sets || []).forEach(([x, y]) => x > y ? a++ : b++); return a >= 2 ? "a" : b >= 2 ? "b" : null; })();
+    const winOf = m => m.live ? null : m.winner || (() => { let a = 0, b = 0; (m.sets || []).forEach(([x, y]) => x > y ? a++ : b++); return a >= 2 ? "a" : b >= 2 ? "b" : null; })();
     const QUAL = ["Echo", "Olivetree"];  // qualifiers get (Q)
     const sd = n => SEED[n] && SEED[n] <= 6 ? `[${SEED[n]}]` : QUAL.includes(n) ? "(Q)" : "";  // only the top 6 are shown as seeds
 
@@ -378,11 +388,11 @@
       const a = m.a, b = m.b, w = (a && b) ? winOf(m) : null, sets = m.sets || [];
       const row = (n, t, side) => {
         const cls = w ? (w === side ? "w" : "l") : "";
-        const boxes = w ? sets.map(([x, y]) => { const me = side === "a" ? x : y, op = side === "a" ? y : x; return `<span class="bx ${me > op ? "b" : ""}">${me}</span>`; }).join("") : "";
+        const boxes = (w || m.live) ? sets.map(([x, y], i) => { const me = side === "a" ? x : y, op = side === "a" ? y : x, cur = m.live && i === sets.length - 1; return `<span class="bx ${cur ? "cur" : me > op ? "b" : ""}">${me}</span>`; }).join("") : "";
         const ret = m.retired && w && w !== side ? '<span class="ret2">Retired</span>' : "";
         return `<div class="r ${cls}"><span class="sd">${n ? sd(n) : ""}</span><span class="nm ${n ? "" : "tbd"}">${n ? esc(n) : t}${ret}</span><span class="ck">${w === side ? "✓" : ""}</span>${boxes}</div>`;
       };
-      return `<div class="mc2"><div class="h"><span>${title}</span><span class="chip ${w ? "fin" : "up"}">${w ? "Final" : "Upcoming"}</span></div>${row(a, ta, "a")}${row(b, tb, "b")}</div>`;
+      return `<div class="mc2 ${m.live ? "lv" : ""}"><div class="h"><span>${title}</span>${m.live ? '<span class="chip live"><i></i>In progress</span>' : `<span class="chip ${w ? "fin" : "up"}">${w ? "Final" : "Upcoming"}</span>`}</div>${row(a, ta, "a")}${row(b, tb, "b")}</div>`;
     }
 
     function groupView(g) {
@@ -482,7 +492,7 @@
   // ===============================================================
   (function () {
     const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const win = m => m.bye ? "a" : (m.winner || (m.a && m.b && m.score && m.score.length === 2 && m.score[0] !== m.score[1] ? (m.score[0] > m.score[1] ? "a" : "b") : null));
+    const win = m => m.bye ? "a" : m.live ? null : (m.winner || (m.a && m.b && m.score && m.score.length === 2 && m.score[0] !== m.score[1] ? (m.score[0] > m.score[1] ? "a" : "b") : null));
     const team = m => { const w = win(m); return w ? m[w] : null; };
     DBL.sf1.a = team(DBL.qf1); DBL.sf1.b = team(DBL.qf2); DBL.sf1.ta = "Winner of QF1"; DBL.sf1.tb = "Winner of QF2";
     DBL.sf2.a = team(DBL.qf3); DBL.sf2.b = team(DBL.qf4); DBL.sf2.ta = "Winner of QF3"; DBL.sf2.tb = "Winner of QF4";
@@ -494,10 +504,10 @@
       const row = (t, tbd, side) => {
         if (m.bye && side === "b") return `<div class="bt bye"><span class="s"></span><span class="n">Bye</span></div>`;
         const st = done ? (w === side ? "won" : "lost") : (m.bye ? "won" : "");
-        const sc = done && m.score && m.score.length === 2 ? `<span class="sc">${side === "a" ? m.score[0] : m.score[1]}</span>` : "";
+        const sc = (done || m.live) && m.score && m.score.length === 2 ? `<span class="sc ${m.live ? "cur" : ""}">${side === "a" ? m.score[0] : m.score[1]}</span>` : "";
         return `<div class="bt ${st} ${t ? "" : "tbd"}"><span class="s">${seed(t)}</span><span class="n">${t ? esc(t) : tbd}</span>${(done || m.bye) && w === side ? '<span class="ck">✓</span>' : ""}${sc}</div>`;
       };
-      return `<div class="bm ${cls || ""}" title="${m.label}">${row(m.a, m.ta, "a")}${row(m.b, m.tb, "b")}</div>`;
+      return `<div class="bm ${cls || ""} ${m.live ? "lv" : ""}" title="${m.label}">${m.live ? '<div class="lvbar"><i></i>In progress</div>' : ""}${row(m.a, m.ta, "a")}${row(m.b, m.tb, "b")}</div>`;
     }
     const champ = team(DBL.fin);
     const order = Object.keys(DT).sort((x, y) => (DT[x][0] || 99) - (DT[y][0] || 99) || x.localeCompare(y));
